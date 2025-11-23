@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sahasra! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #FFE4E8, #FFF0F5, #FFD4E5, #FFE8F0, #FADADD, #FFF5F7);
+            background-size: 400% 400%;
+            animation: dreamyGradientMove 12s ease infinite;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15% 30%, rgba(255, 182, 193, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 70%, rgba(255, 192, 203, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 240, 245, 0.3) 0%, transparent 60%);
+            animation: dreamyPulse 10s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes dreamyPulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        @keyframes dreamyGradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Landing Page */
+        .landing-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .landing-page.hidden {
+            display: none;
+        }
+
+        /* Home Clouds */
+        .home-cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 100px;
+            opacity: 0.7;
+            animation: homeCloudFloat 30s linear infinite;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.2);
+        }
+
+        .home-cloud::before,
+        .home-cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 100px;
+        }
+
+        .home-cloud::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .home-cloud::after {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            right: 10px;
+        }
+
+        @keyframes homeCloudFloat {
+            0% { transform: translateX(-250px); }
+            100% { transform: translateX(calc(100vw + 250px)); }
+        }
+
+        /* Light Particles */
+        .light-particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 182, 193, 0.6) 50%, transparent 70%);
+            border-radius: 50%;
+            animation: lightFloat 6s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes lightFloat {
+            0%, 100% { 
+                opacity: 0; 
+                transform: translateY(0) scale(0.5);
+            }
+            50% { 
+                opacity: 0.8; 
+                transform: translateY(-150px) scale(1.2);
+            }
+        }
+
+        /* Animated Name */
+        .name-container {
+            text-align: center;
+            z-index: 10;
+            margin-bottom: 80px;
+            margin-top: -100px;
+        }
+
+        .name {
+            font-size: 120px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FF0080, #FF1493, #FF69B4, #FF1493, #FF0080);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: elegantGradient 3s ease infinite, textFloat 4s ease-in-out infinite;
+            filter: drop-shadow(0 5px 35px rgba(255, 0, 128, 0.8)) drop-shadow(0 0 20px rgba(255, 20, 147, 0.6));
+            letter-spacing: 12px;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-family: 'Georgia', serif;
+        }
+
+        .name.fade-out {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.95);
+        }
+
+        .name.fade-in {
+            animation: fadeInSlide 0.8s ease forwards;
+        }
+
+        @keyframes fadeInSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes elegantGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes textFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Start Button */
+        .start-button {
+            padding: 20px 50px;
+            font-size: 22px;
+            background: linear-gradient(135deg, #FF1493, #FF69B4, #FF1493);
+            background-size: 300% 300%;
+            animation: cuteGradientButton 3s ease infinite, gentleBounce 3s ease-in-out infinite, brightGlow 3s ease-in-out infinite;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 15px 50px rgba(255, 20, 147, 0.6);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 10;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .start-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            animation: gentleShimmer 4s infinite;
+        }
+
+        @keyframes gentleShimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.03); }
+        }
+
+        @keyframes brightGlow {
+            0%, 100% { box-shadow: 0 15px 50px rgba(255, 20, 147, 0.6), 0 0 40px rgba(255, 20, 147, 0.5); }
+            50% { box-shadow: 0 20px 60px rgba(255, 20, 147, 0.9), 0 0 60px rgba(255, 20, 147, 0.8); }
+        }
+
+        @keyframes cuteGradientButton {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .start-button:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 25px 70px rgba(255, 20, 147, 1), 0 0 80px rgba(255, 20, 147, 0.9);
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Balloons */
+        .balloon {
+            position: fixed;
+            width: 60px;
+            height: 80px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: balloonRiseUp 12s linear infinite;
+            opacity: 0.5;
+            box-shadow: inset -8px -8px 15px rgba(0, 0, 0, 0.1), 0 10px 30px rgba(255, 182, 193, 0.3);
+            z-index: 1;
+            bottom: -100px;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 182, 193, 0.3);
+        }
+
+        @keyframes balloonRiseUp {
+            0% { 
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translateY(-50vh) translateX(20px) rotate(5deg);
+                opacity: 0.6;
+            }
+            100% { 
+                transform: translateY(-120vh) translateX(-20px) rotate(-5deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: softConfettiFall 5s linear infinite, confettiSpin 1.5s linear infinite;
+            border-radius: 3px;
+            box-shadow: 0 0 8px rgba(255, 182, 193, 0.4);
+            opacity: 0.8;
+        }
+
+        @keyframes softConfettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        @keyframes confettiSpin {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+
+
+        /* Gallery Section */
+        .gallery-section {
+            display: none;
+            min-height: 100vh;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #FFE4E8 0%, #FFB6C1 25%, #FFC8DD 50%, #FFD4E5 75%, #FFF0F5 100%);
+            background-size: 400% 400%;
+            animation: dreamyGradient 15s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes dreamyGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Clouds */
+        .cloud {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 100px;
+            opacity: 0.8;
+            animation: cloudFloat 25s linear infinite;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3);
+            z-index: 1;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 100px;
+        }
+
+        .cloud::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud::after {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            right: 10px;
+        }
+
+        @keyframes cloudFloat {
+            0% { transform: translateX(-200px); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* Gallery Confetti */
+        .gallery-confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: galleryConfettiFall 8s linear infinite;
+            opacity: 0.9;
+            z-index: 5;
+        }
+
+        @keyframes galleryConfettiFall {
+            0% { 
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle particles */
+        .sparkle-particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 182, 193, 0.8);
+            animation: sparkleFloat 4s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+            50% { opacity: 1; transform: translateY(-100px) scale(1.5); }
+        }
+
+        .gallery-section.active {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 50px;
+            background: linear-gradient(135deg, #FF1493, #FF69B4, #FFB6C1, #FFC0CB, #FF69B4);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 60px;
+            animation: slideDown 1s ease, cuteGradient 3s ease infinite, bouncyTitle 2s ease-in-out infinite;
+            position: relative;
+            z-index: 10;
+            transform-origin: center;
+        }
+
+        @keyframes bouncyTitle {
+            0%, 100% { 
+                transform: scale(1) translateY(0);
+            }
+            25% { 
+                transform: scale(1.05) translateY(-8px);
+            }
+            50% { 
+                transform: scale(1) translateY(0);
+            }
+            75% { 
+                transform: scale(0.98) translateY(3px);
+            }
+        }
+
+        @keyframes cuteGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 105, 180, 0.6); }
+            50% { text-shadow: 0 0 40px rgba(255, 105, 180, 1), 0 0 60px rgba(255, 20, 147, 0.8); }
+        }
+
+        /* Photo Card */
+        .photo-card {
+            max-width: 1000px;
+            margin: 80px auto;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            opacity: 0;
+            animation: slideIn 1s ease forwards;
+            position: relative;
+            z-index: 10;
+        }
+
+        .photo-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .photo-card:nth-child(1) { animation-delay: 0.2s; }
+        .photo-card:nth-child(2) { animation-delay: 0.4s; }
+        .photo-card:nth-child(3) { animation-delay: 0.6s; }
+        .photo-card:nth-child(4) { animation-delay: 0.8s; }
+        .photo-card:nth-child(5) { animation-delay: 1s; }
+        .photo-card:nth-child(6) { animation-delay: 1.2s; }
+        .photo-card:nth-child(7) { animation-delay: 1.4s; }
+        .photo-card:nth-child(8) { animation-delay: 1.6s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .photo-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .photo-frame {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #FFF5F7, #FFFFFF);
+            padding: 20px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.3), 0 0 40px rgba(255, 192, 203, 0.2);
+            transform: rotate(-2deg);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255, 182, 193, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 192, 203, 0.3), transparent);
+            animation: photoShimmer 4s infinite;
+        }
+
+        @keyframes photoShimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .photo-card:nth-child(even) .photo-frame {
+            transform: rotate(2deg);
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 25px 70px rgba(255, 105, 180, 0.4), 0 0 50px rgba(255, 20, 147, 0.3);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffc0cb, #e0f7ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: #ff69b4;
+            font-size: 18px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .text-content {
+            flex: 1;
+            padding: 35px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 245, 0.95));
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 192, 203, 0.3);
+        }
+
+        .text-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.3), transparent);
+            animation: textSwipe 3s infinite;
+        }
+
+        @keyframes textSwipe {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .text-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+        }
+
+        .text-content h2 {
+            color: #ff69b4;
+            font-size: 28px;
+            margin-bottom: 15px;
+            animation: headingPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes headingPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .text-content p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* Final Message */
+        .final-message {
+            text-align: center;
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+
+        @keyframes emojiSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes emojiFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .final-message h2 {
+            font-size: 40px;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite, colorShift 4s ease-in-out infinite;
+        }
+
+        @keyframes colorShift {
+            0%, 100% { color: #ff69b4; }
+            50% { color: #FF1493; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .final-message p {
+            font-size: 22px;
+            color: #050505;
+            line-height: 1.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .name {
+                font-size: 60px;
+                letter-spacing: 4px;
+                margin-bottom: 40px;
+            }
+
+            .name-container {
+                margin-bottom: 60px;
+                margin-top: -50px;
+                padding: 0 20px;
+            }
+
+            .start-button {
+                padding: 16px 35px;
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+
+            .photo-card {
+                flex-direction: column !important;
+                margin: 50px auto;
+                padding: 0 15px;
+                gap: 30px;
+            }
+
+            .photo-frame {
+                transform: rotate(0deg) !important;
+                max-width: 100%;
+                height: 350px;
+            }
+
+            .text-content {
+                padding: 25px;
+            }
+
+            .text-content h2 {
+                font-size: 24px;
+            }
+
+            .text-content p {
+                font-size: 16px;
+            }
+
+            .gallery-title {
+                font-size: 36px;
+                padding: 0 20px;
+                margin-bottom: 40px;
+            }
+
+            .final-message {
+                padding: 60px 20px;
+            }
+
+            .final-message h2 {
+                font-size: 32px;
+            }
+
+            .final-message p {
+                font-size: 18px;
+            }
+
+            .final-message::before,
+            .final-message::after {
+                font-size: 40px;
+            }
+
+            .balloon {
+                width: 45px;
+                height: 60px;
+            }
+
+            .confetti {
+                width: 8px;
+                height: 8px;
+            }
+
+            .gallery-confetti {
+                width: 8px;
+                height: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .name {
+                font-size: 48px;
+                letter-spacing: 2px;
+            }
+
+            .start-button {
+                padding: 14px 30px;
+                font-size: 16px;
+                letter-spacing: 1.5px;
+            }
+
+            .gallery-title {
+                font-size: 28px;
+            }
+
+            .photo-frame {
+                height: 300px;
+            }
+
+            .text-content h2 {
+                font-size: 22px;
+            }
+
+            .text-content p {
+                font-size: 15px;
+            }
+
+            .final-message h2 {
+                font-size: 28px;
+            }
+
+            .final-message p {
+                font-size: 16px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .name {
+                font-size: 90px;
+            }
+
+            .photo-card {
+                max-width: 900px;
+            }
+
+            .photo-frame {
+                max-width: 350px;
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <div class="name-container">
+            <div class="name" id="mainName" data-text="SAHASRA">SAHASRA</div>
+        </div>
+        <button class="start-button" onclick="startCelebration()">
+            🎉 Start The Celebration 🎉
+        </button>
+    </div>
+
+    <!-- Gallery Section -->
+    <div class="gallery-section" id="gallerySection">
+        <h1 class="gallery-title">✨ Cute Mardal ✨</h1>
+
+        <div class="photo-card">
+            <div class="photo-container">
+                <div class="photo-frame">
+                    <img src="photo1.jpg" alt="Sahasra">
+                </div>
+            </div>
+            <div class="text-content">
+                <h2>A Beautiful Moment</h2>
+                <p>Whenever you come to my home, taking a cute selfie with the dog filter is mandatory—no excuses, baby .</p>
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="photo-container">
+                <div class="photo-frame">
+                    <img src="photo2.jpg" alt="Sahasra">
+                </div>
+            </div>
+            <div class="text-content">
+                <h2>Her Cutest Pic Ever</h2>
+                <p>Your smile is the cutest ever—like a little kitty, soft, sweet, and impossible to ignore.</p>
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="photo-container">
+                <div class="photo-frame">
+                    <img src="photo3.jpg" alt="Sahasra">
+                </div>
+            </div>
+            <div class="text-content">
+                <h2>Full of Dreams</h2>
+                <p>The way she dressed in traditional white, smiling sweetly, I think this is the pic where tradition may get blush.</p>
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="photo-container">
+                <div class="photo-frame">
+                        <img src="photo4.jpg" alt="Sahasra">
+                </div>
+            </div>
+            <div class="text-content">
+                <h2>The Trip</h2>
+                <p>Tirupati gave us some of the best memories—so much fun, so much laughter. And you still looked just as beautiful even without hair😭✨</p>
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="photo-container">
+                <div class="photo-frame">
+                    <img src="photo5.jpg" alt="Sahasra">
+                </div>
+            </div>
+            <div class="text-content">
+                <h2>Chill Maar</h2>
+                <p>Well one more Chill selfie of us, with chill maar filter and we all ways do chill maar things with our moms.</p>
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="photo-container">
+                <div class="photo-frame">
+                    <img src="photo6.jpg" alt="Sahasra">
+                </div>
+            </div>
+            <div class="text-content">
+                <h2>Traditional Look</h2>
+                <p>Hehe, before the pooja we were busy taking selfies and pics and you totally stole the show with those looks baby👀.</p>
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="photo-container">
+                <div class="photo-frame">
+                    <img src="photo7.jpg" alt="Sahasra">
+                </div>
+            </div>
+            <div class="text-content">
+                <h2>Bright Future</h2>
+                <p>You’ve growning up so fast, and I’m still here thinking of you as that little baby who used to fit in my arms.</p>
+            </div>
+        </div>
+
+        <div class="final-message">
+            <h2>🎂 Happy Birthday Sahasra! 🎂</h2>
+            <p>May this year bring you endless joy, beautiful moments, and all the happiness your heart can hold. You deserve all the wonderful things life has to offer. Here's to another amazing year of growth, laughter, and unforgettable memories!</p>
+            <p style="margin-top: 30px; font-size: 28px; color: #d3217a;">🎉🎈✨ With Love Always, your BAVA ✨🎈🎉</p>
+        </div>
+    </div>
+
+    <script>
+        // Multi-language animation for the main name with fade + slide
+        const languages = [
+            'SAHASRA',
+            'सहस्रा', // Hindi
+            'సహస్ర', // Telugu
+            'சஹஸ்ரா', // Tamil
+            'ಸಹಸ್ರ', // Kannada
+            'സഹസ്ര' // Malayalam
+        ];
+        
+        let langIndex = 0;
+        const mainName = document.getElementById('mainName');
+        
+        // Fast fade + slide transition
+        setInterval(() => {
+            mainName.classList.add('fade-out');
+            
+            setTimeout(() => {
+                langIndex = (langIndex + 1) % languages.length;
+                mainName.textContent = languages[langIndex];
+                mainName.setAttribute('data-text', languages[langIndex]);
+                mainName.classList.remove('fade-out');
+                mainName.classList.add('fade-in');
+                
+                setTimeout(() => {
+                    mainName.classList.remove('fade-in');
+                }, 500);
+            }, 400);
+        }, 800);
+
+        // Create home clouds
+        function createHomeCloud() {
+            const cloud = document.createElement('div');
+            cloud.className = 'home-cloud';
+            const size = Math.random() * 100 + 80;
+            cloud.style.width = size + 'px';
+            cloud.style.height = size * 0.6 + 'px';
+            cloud.style.top = Math.random() * 70 + '%';
+            cloud.style.animationDuration = (Math.random() * 20 + 25) + 's';
+            cloud.style.animationDelay = Math.random() * 5 + 's';
+            document.querySelector('.landing-page').appendChild(cloud);
+        }
+
+        for (let i = 0; i < 6; i++) {
+            createHomeCloud();
+        }
+
+        // Create light particles
+        function createLightParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'light-particle';
+            const size = Math.random() * 15 + 8;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 80 + 10 + '%';
+            particle.style.animationDuration = (Math.random() * 4 + 5) + 's';
+            particle.style.animationDelay = Math.random() * 3 + 's';
+            document.querySelector('.landing-page').appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 9000);
+        }
+
+        for (let i = 0; i < 25; i++) {
+            createLightParticle();
+        }
+
+        setInterval(() => {
+            createLightParticle();
+        }, 400);
+
+        // Create sparkles around the name
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.style.position = 'absolute';
+            sparkle.style.width = '6px';
+            sparkle.style.height = '6px';
+            sparkle.style.background = 'radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(255, 182, 193, 0.8) 50%, transparent 70%)';
+            sparkle.style.borderRadius = '50%';
+            sparkle.style.boxShadow = '0 0 15px rgba(255, 182, 193, 0.8)';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 30 + 15 + '%';
+            sparkle.style.animation = 'dreamySparkleFloat 4s ease-in-out infinite';
+            sparkle.style.opacity = '0';
+            sparkle.style.zIndex = '5';
+            document.querySelector('.landing-page').appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 4000);
+        }
+
+        // Add sparkle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes dreamySparkleFloat {
+                0% { opacity: 0; transform: translateY(0) scale(0); }
+                50% { opacity: 1; transform: translateY(-80px) scale(1.5); }
+                100% { opacity: 0; transform: translateY(-150px) scale(0.5); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        setInterval(createSparkle, 200);
+
+        // Create balloons that rise from bottom to top
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            const colors = ['#FF1493', '#FF69B4', '#FFB6C1', '#FFC0CB', '#87CEEB', '#98FB98', '#DDA0DD', '#F0E68C', '#FFD700', '#FF6347', '#40E0D0', '#FF69B4'];
+            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.left = Math.random() * 100 + '%';
+            balloon.style.animationDuration = (Math.random() * 6 + 10) + 's';
+            balloon.style.animationDelay = Math.random() * 5 + 's';
+            document.querySelector('.landing-page').appendChild(balloon);
+            
+            setTimeout(() => balloon.remove(), 18000);
+        }
+
+        // Create initial balloons
+        for (let i = 0; i < 8; i++) {
+            setTimeout(() => createBalloon(), i * 1000);
+        }
+
+        // Keep creating new balloons
+        setInterval(() => {
+            createBalloon();
+        }, 2000);
+
+        // Create confetti
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            const colors = ['#FFB6C1', '#FFC0CB', '#FFD1DC', '#FFE4E1', '#FADADD', '#FFF0F5'];
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            confetti.style.animationDelay = Math.random() * 2 + 's';
+            document.querySelector('.landing-page').appendChild(confetti);
+        }
+
+        for (let i = 0; i < 40; i++) {
+            createConfetti();
+        }
+
+        // Start celebration function
+        function startCelebration() {
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('gallerySection').classList.add('active');
+            window.scrollTo(0, 0);
+            
+            // Create clouds
+            function createCloud() {
+                const cloud = document.createElement('div');
+                cloud.className = 'cloud';
+                const size = Math.random() * 80 + 60;
+                cloud.style.width = size + 'px';
+                cloud.style.height = size * 0.6 + 'px';
+                cloud.style.top = Math.random() * 80 + '%';
+                cloud.style.animationDuration = (Math.random() * 15 + 20) + 's';
+                cloud.style.animationDelay = Math.random() * 5 + 's';
+                document.getElementById('gallerySection').appendChild(cloud);
+            }
+            
+            for (let i = 0; i < 8; i++) {
+                createCloud();
+            }
+            
+            // Create gallery confetti
+            function createGalleryConfetti() {
+                const confetti = document.createElement('div');
+                confetti.className = 'gallery-confetti';
+                const colors = ['#FFB6C1', '#FFC0CB', '#FFD1DC', '#FFE4E1', '#FADADD', '#FF69B4'];
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                document.getElementById('gallerySection').appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 10000);
+            }
+            
+            for (let i = 0; i < 40; i++) {
+                createGalleryConfetti();
+            }
+            
+            setInterval(() => {
+                createGalleryConfetti();
+            }, 500);
+            
+            // Create sparkle particles
+            function createSparkleParticle() {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle-particle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                document.getElementById('gallerySection').appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 4000);
+            }
+            
+            for (let i = 0; i < 30; i++) {
+                createSparkleParticle();
+            }
+            
+            setInterval(() => {
+                createSparkleParticle();
+            }, 300);
+        }
+    </script>
+</body>
+</html>
